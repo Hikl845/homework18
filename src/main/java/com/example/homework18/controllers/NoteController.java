@@ -1,11 +1,10 @@
 package com.example.homework18.controllers;
 
-import com.example.homework18.dto.dtoMapper;
-import com.example.homework18.dto.dtoRequest;
-import com.example.homework18.dto.dtoResponse;
+import com.example.homework18.dto.Mapper;
+import com.example.homework18.dto.NoteDtoRequest;
+import com.example.homework18.dto.NoteDtoResponse;
 import com.example.homework18.entity.Note;
 import com.example.homework18.service.NoteService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,31 +20,31 @@ public class NoteController {
     }
 
     @PostMapping
-    public dtoResponse create(@RequestBody dtoRequest req){
-        Note note = dtoMapper.fromDto(req);
+    public NoteDtoResponse create(@RequestBody NoteDtoRequest req){
+        Note note = Mapper.fromDto(req);
         Note saved = service.create(note);
-        return dtoMapper.toDto(saved);
+        return Mapper.toDto(saved);
     }
 
     @GetMapping("/{id}")
-    public dtoResponse getById(@PathVariable Long id){
+    public NoteDtoResponse getById(@PathVariable Long id){
         Note note = service.getById(id);
-        return dtoMapper.toDto(note);
+        return Mapper.toDto(note);
     }
 
     @GetMapping
-    public List<dtoResponse> getAll() {
+    public List<NoteDtoResponse> getAll() {
         return service.getAll()
                 .stream()
-                .map(dtoMapper::toDto)
+                .map(Mapper::toDto)
                 .toList();
     }
-    
+
     @PutMapping("/{id}")
-    public dtoResponse update(@PathVariable Long id, @RequestBody dtoRequest req){
-        Note note = dtoMapper.fromDto(req);
+    public NoteDtoResponse update(@PathVariable Long id, @RequestBody NoteDtoRequest req){
+        Note note = Mapper.fromDto(req);
         Note updated = service.update(id, note);
-        return dtoMapper.toDto(updated);
+        return Mapper.toDto(updated);
     }
 
     @DeleteMapping("/{id}")

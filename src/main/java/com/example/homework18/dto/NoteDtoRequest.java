@@ -5,9 +5,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class dtoResponse {
+public class NoteDtoRequest {
 
-    private Long id;
     private String title;
     private String content;
 }
